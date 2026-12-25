@@ -1,0 +1,15 @@
+{
+  "name": "oh-arsenal-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OH-Arsenal 文档站（VitePress）",
+  "scripts": {
+    "docs:sync": "bash scripts/sync-docs.sh",
+    "docs:dev": "npm run docs:sync && vitepress dev",
+    "docs:build": "npm run docs:sync && vitepress build",
+    "docs:preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
