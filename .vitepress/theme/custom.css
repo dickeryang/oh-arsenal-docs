@@ -1,0 +1,590 @@
+/**
+ * OH-Arsenal 文档站自定义主题
+ *
+ * 品牌色：HarmonyOS 蓝 #007DFF
+ * 设计原则：清爽、专业、高对比度、暗色模式友好
+ */
+
+/* ========== 1. 设计令牌（CSS 变量） ========== */
+:root {
+  /* 品牌色阶 */
+  --oh-brand: #007DFF;
+  --oh-brand-light: #4DA6FF;
+  --oh-brand-dark: #005BBB;
+  --oh-brand-bg: rgba(0, 125, 255, 0.08);
+
+  /* 辅助色 */
+  --oh-accent-green: #00C853;
+  --oh-accent-orange: #FF9100;
+  --oh-accent-purple: #7C4DFF;
+
+  /* 中性和文字色 */
+  --oh-text-primary: #1a1a2e;
+  --oh-text-secondary: #4a5568;
+  --oh-text-muted: #718096;
+  --oh-bg-primary: #ffffff;
+  --oh-bg-secondary: #f7fafc;
+  --oh-bg-tertiary: #edf2f7;
+  --oh-border-color: #e2e8f0;
+
+  /* 字体 */
+  --oh-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --oh-font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono',
+    'Courier New', monospace;
+
+  /* 间距与圆角 */
+  --oh-radius-sm: 6px;
+  --oh-radius-md: 10px;
+  --oh-radius-lg: 16px;
+  --oh-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --oh-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --oh-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+  /* 覆盖 VitePress 默认品牌色 */
+  --vp-c-brand-1: var(--oh-brand);
+  --vp-c-brand-2: var(--oh-brand-light);
+  --vp-c-brand-3: var(--oh-brand-dark);
+  --vp-c-brand-soft: var(--oh-brand-bg);
+
+  --vp-font-family-base: var(--oh-font-sans);
+  --vp-font-family-mono: var(--oh-font-mono);
+
+  /* 导航栏高度与模糊 */
+  --vp-nav-height: 64px;
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.85);
+}
+
+/* ========== 2. 暗色模式 ========== */
+.dark {
+  --oh-text-primary: #e2e8f0;
+  --oh-text-secondary: #a0aec0;
+  --oh-text-muted: #718096;
+  --oh-bg-primary: #161b22;
+  --oh-bg-secondary: #1c2333;
+  --oh-bg-tertiary: #2d3748;
+  --oh-border-color: #30363d;
+
+  --oh-brand-bg: rgba(0, 125, 255, 0.15);
+  --oh-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --oh-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --oh-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  --vp-nav-bg-color: rgba(22, 27, 34, 0.85);
+
+  --vp-c-bg: var(--oh-bg-primary);
+  --vp-c-bg-soft: var(--oh-bg-secondary);
+  --vp-c-border: var(--oh-border-color);
+}
+
+/* ========== 3. 全局基础优化 ========== */
+body {
+  font-feature-settings: 'liga' off, 'kern' normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 选中文本高亮 */
+::selection {
+  background: var(--oh-brand-bg);
+  color: var(--oh-brand-dark);
+}
+
+.dark ::selection {
+  background: rgba(0, 125, 255, 0.3);
+  color: #fff;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--oh-border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--oh-text-muted);
+}
+
+/* ========== 4. 导航栏美化 ========== */
+.VPNav {
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--oh-border-color);
+}
+
+.VPNav .nav-item-link {
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.VPNav .nav-item-link:hover,
+.VPNav .nav-item-link.active {
+  color: var(--oh-brand);
+}
+
+/* Logo 悬停效果 */
+.VPNavBarTitle .logo {
+  transition: transform 0.3s ease;
+}
+
+.VPNavBarTitle:hover .logo {
+  transform: scale(1.05) rotate(-3deg);
+}
+
+/* ========== 5. 侧边栏美化 ========== */
+.VPSidebarItem .item .link {
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-radius: var(--oh-radius-sm);
+  padding: 6px 12px;
+}
+
+.VPSidebarItem .item .link:hover {
+  background: var(--oh-brand-bg);
+  color: var(--oh-brand);
+}
+
+.VPSidebarItem .item.active .link {
+  color: var(--oh-brand);
+  font-weight: 600;
+  background: var(--oh-brand-bg);
+}
+
+/* 侧边栏分组标题 */
+.VPSidebarItem.level-0 .item .text {
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+/* ========== 6. 首页 Hero 区域美化 ========== */
+.VPHome {
+  /* 渐变背景 */
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 125, 255, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(124, 77, 255, 0.08), transparent),
+    var(--oh-bg-primary);
+}
+
+.dark .VPHome {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 125, 255, 0.25), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(124, 77, 255, 0.12), transparent),
+    var(--oh-bg-primary);
+}
+
+/* Hero 标题渐变文字 */
+.VPHero .name {
+  background: linear-gradient(135deg, var(--oh-brand) 0%, var(--oh-accent-purple) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Hero 按钮美化 */
+.VPHero .actions .action button {
+  border-radius: var(--oh-radius-md);
+  font-weight: 600;
+  padding: 10px 24px;
+  transition: all 0.25s ease;
+  box-shadow: var(--oh-shadow-sm);
+}
+
+.VPHero .actions .action button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--oh-shadow-md);
+}
+
+.VPHero .actions .action .brand {
+  background: linear-gradient(135deg, var(--oh-brand) 0%, var(--oh-brand-dark) 100%);
+  border: none;
+}
+
+.VPHero .actions .action .brand:hover {
+  background: linear-gradient(135deg, var(--oh-brand-light) 0%, var(--oh-brand) 100%);
+}
+
+/* ========== 7. 特性卡片美化 ========== */
+.VPFeature {
+  border-radius: var(--oh-radius-lg);
+  border: 1px solid var(--oh-border-color);
+  background: var(--oh-bg-secondary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--oh-shadow-sm);
+}
+
+.VPFeature:hover {
+  transform: translateY(-4px);
+  border-color: var(--oh-brand-light);
+  box-shadow: var(--oh-shadow-lg);
+  background: var(--oh-bg-primary);
+}
+
+.VPFeature .icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.VPFeature:hover .icon {
+  transform: scale(1.15);
+}
+
+.VPFeature .title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--oh-text-primary);
+}
+
+.VPFeature .details {
+  color: var(--oh-text-secondary);
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+
+/* ========== 8. 内容区排版优化 ========== */
+.vp-doc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--oh-text-primary);
+}
+
+/* 标题层级样式 */
+.vp-doc h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--oh-border-color);
+}
+
+.vp-doc h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-left: 12px;
+  border-left: 4px solid var(--oh-brand);
+}
+
+.vp-doc h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--oh-text-primary);
+}
+
+/* 段落与链接 */
+.vp-doc p {
+  margin-bottom: 1.2em;
+  color: var(--oh-text-secondary);
+}
+
+.vp-doc a {
+  color: var(--oh-brand);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.vp-doc a:hover {
+  border-bottom-color: var(--oh-brand);
+}
+
+/* ========== 9. 表格美化 ========== */
+.vp-doc table {
+  border-radius: var(--oh-radius-md);
+  overflow: hidden;
+  box-shadow: var(--oh-shadow-sm);
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.5em 0;
+}
+
+.vp-doc table th {
+  background: var(--oh-brand-bg);
+  color: var(--oh-brand-dark);
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid var(--oh-brand);
+}
+
+.dark .vp-doc table th {
+  color: var(--oh-brand-light);
+}
+
+.vp-doc table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--oh-border-color);
+  color: var(--oh-text-secondary);
+}
+
+.vp-doc table tr:last-child td {
+  border-bottom: none;
+}
+
+.vp-doc table tr:hover td {
+  background: var(--oh-bg-secondary);
+}
+
+/* ========== 10. 引用块美化 ========== */
+.vp-doc blockquote {
+  border-left: 4px solid var(--oh-brand);
+  background: var(--oh-brand-bg);
+  border-radius: 0 var(--oh-radius-md) var(--oh-radius-md) 0;
+  padding: 16px 20px;
+  margin: 1.5em 0;
+  color: var(--oh-text-secondary);
+}
+
+.vp-doc blockquote > p {
+  margin-bottom: 0;
+}
+
+/* ========== 11. 代码块美化 ========== */
+.vp-doc div[class*='language-'] {
+  border-radius: var(--oh-radius-md);
+  border: 1px solid var(--oh-border-color);
+  box-shadow: var(--oh-shadow-sm);
+  margin: 1.5em 0;
+  overflow: hidden;
+}
+
+/* 代码块语言标签 */
+.vp-doc div[class*='language-'] > div.language {
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* 行内代码 */
+.vp-doc code {
+  font-family: var(--oh-font-mono);
+  font-size: 0.875em;
+  background: var(--oh-bg-tertiary);
+  color: var(--oh-brand-dark);
+  padding: 2px 6px;
+  border-radius: var(--oh-radius-sm);
+  font-weight: 500;
+}
+
+.dark .vp-doc code {
+  color: var(--oh-brand-light);
+}
+
+/* 代码块内行内代码不重复背景 */
+.vp-doc div[class*='language-'] code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+/* ========== 12. 自定义容器美化（tip/warning/danger/info） ========== */
+.custom-block.tip {
+  border-color: var(--oh-accent-green);
+  --vp-custom-block-tip-bg: rgba(0, 200, 83, 0.08);
+  --vp-custom-block-tip-border: var(--oh-accent-green);
+  --vp-custom-block-tip-text: var(--oh-accent-green);
+}
+
+.custom-block.warning {
+  border-color: var(--oh-accent-orange);
+  --vp-custom-block-warning-bg: rgba(255, 145, 0, 0.08);
+  --vp-custom-block-warning-border: var(--oh-accent-orange);
+  --vp-custom-block-warning-text: var(--oh-accent-orange);
+}
+
+.custom-block.danger {
+  border-color: #FF5252;
+  --vp-custom-block-danger-bg: rgba(255, 82, 82, 0.08);
+  --vp-custom-block-danger-border: #FF5252;
+  --vp-custom-block-danger-text: #FF5252;
+}
+
+.custom-block.info {
+  border-color: var(--oh-brand);
+  --vp-custom-block-info-bg: var(--oh-brand-bg);
+  --vp-custom-block-info-border: var(--oh-brand);
+  --vp-custom-block-info-text: var(--oh-brand);
+}
+
+.custom-block {
+  border-radius: var(--oh-radius-md);
+  margin: 1.5em 0;
+}
+
+/* ========== 13. 页脚美化 ========== */
+.VPFooter {
+  border-top: 1px solid var(--oh-border-color);
+  background: var(--oh-bg-secondary);
+  padding: 32px 24px;
+}
+
+.VPFooter .message {
+  color: var(--oh-text-muted);
+  font-size: 0.875rem;
+}
+
+.VPFooter .copyright {
+  color: var(--oh-text-muted);
+  font-size: 0.8rem;
+}
+
+/* ========== 14. 大纲（右侧目录）美化 ========== */
+.VPDocOutlinePlaceholder {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--oh-text-muted);
+}
+
+.VPDocOutlineItem .link {
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+  border-left: 2px solid transparent;
+  padding-left: 10px;
+}
+
+.VPDocOutlineItem .link:hover,
+.VPDocOutlineItem .link.active {
+  color: var(--oh-brand);
+  border-left-color: var(--oh-brand);
+}
+
+/* ========== 15. 搜索框美化 ========== */
+.DocSearch DocSearch-Button,
+.VPNavBarSearch .DocSearch-Button {
+  border-radius: var(--oh-radius-md);
+  border: 1px solid var(--oh-border-color);
+  background: var(--oh-bg-secondary);
+  transition: all 0.2s ease;
+}
+
+.VPNavBarSearch .DocSearch-Button:hover {
+  border-color: var(--oh-brand);
+  box-shadow: var(--oh-shadow-sm);
+}
+
+/* VitePress 内置本地搜索样式 */
+.VPLocalSearchBox .suggestions {
+  border-radius: var(--oh-radius-lg);
+  box-shadow: var(--oh-shadow-lg);
+}
+
+/* ========== 16. 图片与 SVG 美化 ========== */
+.vp-doc img,
+.vp-doc svg {
+  border-radius: var(--oh-radius-md);
+  box-shadow: var(--oh-shadow-sm);
+  margin: 1.5em auto;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ========== 17. 上一页/下一页导航美化 ========== */.VPDocFooter .prev-next {
+  border-top: 1px solid var(--oh-border-color);
+  padding-top: 24px;
+  margin-top: 48px;
+  gap: 16px;
+}
+
+.VPDocFooter .prev-next a {
+  border-radius: var(--oh-radius-md);
+  border: 1px solid var(--oh-border-color);
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+}
+
+.VPDocFooter .prev-next a:hover {
+  border-color: var(--oh-brand);
+  box-shadow: var(--oh-shadow-sm);
+  transform: translateY(-2px);
+}
+
+/* ========== 18. 编辑链接美化 ========== */
+.VPDocFooter .edit-link a {
+  color: var(--oh-text-muted);
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.VPDocFooter .edit-link a:hover {
+  color: var(--oh-brand);
+}
+
+/* ========== 19. 最后更新时间美化 ========== */
+.VPDocFooter .last-updated {
+  font-size: 0.8rem;
+  color: var(--oh-text-muted);
+}
+
+/* ========== 20. 响应式优化 ========== */
+@media (max-width: 768px) {
+  .VPHero .name {
+    font-size: 2rem;
+  }
+
+  .VPFeature {
+    padding: 20px;
+  }
+
+  .vp-doc h1 {
+    font-size: 1.6rem;
+  }
+
+  .vp-doc h2 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPDoc .container {
+    max-width: 1280px;
+  }
+}
+
+/* ========== 21. 打印样式 ========== */
+@media print {
+  .VPNav,
+  .VPSidebar,
+  .VPDocOutline,
+  .VPFooter,
+  .VPLocalNav {
+    display: none !important;
+  }
+
+  .vp-doc {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  .vp-doc a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}

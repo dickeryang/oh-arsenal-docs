@@ -12,6 +12,7 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
     ['meta', { name: 'theme-color', content: '#007DFF' }],
+    ['meta', { name: 'generator', content: 'VitePress' }],
   ],
 
   themeConfig: {
