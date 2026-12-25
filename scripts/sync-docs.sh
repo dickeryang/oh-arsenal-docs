@@ -24,6 +24,10 @@ cp "$SRC_DIR/docs/api/"*.md "$DEST_DIR/api/"
 cp "$SRC_DIR/docs/guide/"*.md "$DEST_DIR/guide/"
 cp "$SRC_DIR/docs/COMMUNITY_GUIDE.md" "$DEST_DIR/community-guide.md"
 
+# 同步架构图 SVG（guide/img/）
+mkdir -p "$DEST_DIR/guide/img"
+cp "$SRC_DIR/docs/guide/img/"*.svg "$DEST_DIR/guide/img/" 2>/dev/null || true
+
 # 重写 guide/*.md 中指向源仓库 samples/ 的相对链接为文档站路由
 # 源仓库: ../../samples/counter/ → 文档站: /samples/counter
 for f in "$DEST_DIR"/guide/*.md; do
