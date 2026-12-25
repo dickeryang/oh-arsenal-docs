@@ -8,6 +8,10 @@ export default defineConfig({
   cleanUrls: true,
   // 排除非文档内容目录
   srcExclude: ['scripts/**', 'node_modules/**'],
+  // 自定义 404 页
+  rewrites: {
+    '404.md': '404.html',
+  },
 
   head: [
     // favicon 全套（现代浏览器 + 传统兼容 + iOS）
@@ -80,6 +84,36 @@ export default defineConfig({
             { text: '计数器示例', link: '/samples/counter' },
             { text: '待办清单示例', link: '/samples/todo-list' },
             { text: '电商首页示例', link: '/samples/e-commerce' },
+          ],
+        },
+      ],
+      '/community-guide': [
+        {
+          text: '社区与关于',
+          items: [
+            { text: '社区指南', link: '/community-guide' },
+            { text: '开发路线图', link: '/roadmap' },
+            { text: '变更日志', link: '/changelog' },
+          ],
+        },
+      ],
+      '/roadmap': [
+        {
+          text: '社区与关于',
+          items: [
+            { text: '社区指南', link: '/community-guide' },
+            { text: '开发路线图', link: '/roadmap' },
+            { text: '变更日志', link: '/changelog' },
+          ],
+        },
+      ],
+      '/changelog': [
+        {
+          text: '社区与关于',
+          items: [
+            { text: '社区指南', link: '/community-guide' },
+            { text: '开发路线图', link: '/roadmap' },
+            { text: '变更日志', link: '/changelog' },
           ],
         },
       ],

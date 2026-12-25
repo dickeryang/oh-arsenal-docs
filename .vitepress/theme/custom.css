@@ -568,23 +568,1097 @@ html {
   }
 }
 
-/* ========== 21. 打印样式 ========== */
+/* ========== 21. 打印样式（P2-18 细化） ========== */
 @media print {
+  /* 隐藏所有非内容元素 */
   .VPNav,
   .VPSidebar,
   .VPDocOutline,
   .VPFooter,
-  .VPLocalNav {
+  .VPLocalNav,
+  .VPDocFooter,
+  .VPNavBar,
+  .DocSearch-Button,
+  .VPLocalSearchBox,
+  .oh-api-tabs,
+  .oh-404-actions,
+  .edit-link,
+  .last-updated,
+  .VPDoc::before {
     display: none !important;
   }
 
+  /* 内容区全宽 + 基础排版 */
   .vp-doc {
-    font-size: 12pt;
-    line-height: 1.5;
+    font-size: 11pt;
+    line-height: 1.6;
+    max-width: 100%;
+    color: #000;
   }
 
+  .VPDoc .container,
+  .VPDoc .content,
+  .VPDoc .content-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 链接：显示 URL 但保留下划线语义 */
   .vp-doc a {
     color: inherit;
     text-decoration: underline;
   }
+
+  .vp-doc a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+    color: #555;
+    word-break: break-all;
+  }
+
+  /* 标题：避免孤行 + 分页控制 */
+  .vp-doc h1,
+  .vp-doc h2,
+  .vp-doc h3,
+  .vp-doc h4 {
+    page-break-after: avoid;
+    break-after: avoid-page;
+    color: #000;
+  }
+
+  .vp-doc h1 {
+    font-size: 18pt;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 4pt;
+  }
+
+  .vp-doc h2 {
+    font-size: 14pt;
+    border-left: none;
+    padding-left: 0;
+  }
+
+  /* 代码块：打印友好（去阴影/边框简化，保留可读性） */
+  .vp-doc div[class*='language-'] {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin: 8pt 0;
+  }
+
+  .vp-doc div[class*='language-'] > div.lang,
+  .vp-doc div[class*='language-'] > div.copy {
+    display: none !important;
+  }
+
+  .vp-doc code {
+    font-size: 9pt;
+    background: #f5f5f5 !important;
+    color: #000 !important;
+    border: none;
+  }
+
+  /* 表格：避免行内分页 */
+  .vp-doc table {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    box-shadow: none !important;
+    font-size: 9.5pt;
+  }
+
+  .vp-doc table th {
+    background: #f0f0f0 !important;
+    color: #000 !important;
+    border-bottom: 1.5pt solid #333 !important;
+  }
+
+  .vp-doc table td {
+    color: #000 !important;
+  }
+
+  /* 架构图 SVG：避免截断 + 保留说明 */
+  .vp-doc img,
+  .vp-doc svg {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    max-width: 100%;
+    box-shadow: none !important;
+    margin: 10pt auto;
+  }
+
+  /* 引用块/容器：打印简化 */
+  .vp-doc blockquote,
+  .custom-block {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    border-left-color: #666 !important;
+    background: #fafafa !important;
+  }
+
+  /* 折叠容器：打印时强制展开 */
+  .vp-doc details {
+    page-break-inside: avoid;
+  }
+
+  .vp-doc details > summary {
+    font-weight: 600;
+  }
+
+  /* 段落：避免孤行 */
+  .vp-doc p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* 列表：避免项内分页 */
+  .vp-doc li {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* 页眉页脚（浏览器打印设置中可启用） */
+  @page {
+    margin: 2cm 1.8cm;
+  }
+}
+
+/* ========== 36. 暗色模式对比度审查（P2-19） ========== */
+
+/* 暗色下行内代码：提升文字对比度（WCAG AA ≥ 4.5:1） */
+.dark .vp-doc code {
+  color: #7EC8FF;
+  background: rgba(0, 125, 255, 0.12);
+}
+
+/* 暗色下代码块：确保语法高亮在深背景上可读 */
+.dark .vp-doc div[class*='language-'] {
+  border-color: #30363d;
+  background: #161b22;
+}
+
+/* 暗色下表格：表头与内容对比度 */
+.dark .vp-doc table th {
+  color: #7EC8FF;
+  background: rgba(0, 125, 255, 0.1);
+  border-bottom-color: #4DA6FF;
+}
+
+.dark .vp-doc table td {
+  color: #c9d1d9;
+  border-bottom-color: #30363d;
+}
+
+.dark .vp-doc table tr:hover td {
+  background: rgba(0, 125, 255, 0.06);
+}
+
+/* 暗色下引用块/容器：文字提亮 */
+.dark .vp-doc blockquote {
+  color: #c9d1d9;
+  background: rgba(0, 125, 255, 0.08);
+  border-left-color: #4DA6FF;
+}
+
+/* 暗色下链接：确保悬停态可辨识 */
+.dark .vp-doc a {
+  color: #4DA6FF;
+}
+
+.dark .vp-doc a:hover {
+  color: #7EC8FF;
+  border-bottom-color: #7EC8FF;
+}
+
+/* 暗色下 SVG 架构图衬底微调（避免纯白刺眼） */
+.dark .vp-doc img[src$='.svg'] {
+  background: #f8f9fa;
+  border-color: #30363d;
+}
+
+/* 暗色下自定义容器（tip/warning/danger/info）文字提亮 */
+.dark .custom-block.tip {
+  --vp-custom-block-tip-text: #69F0AE;
+}
+
+.dark .custom-block.warning {
+  --vp-custom-block-warning-text: #FFAB40;
+}
+
+.dark .custom-block.danger {
+  --vp-custom-block-danger-text: #FF8A80;
+}
+
+.dark .custom-block.info {
+  --vp-custom-block-info-text: #7EC8FF;
+}
+
+/* 暗色下 API tab：激活态文字确保白底可读 */
+.dark .oh-api-tab--active {
+  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+}
+
+.dark .oh-api-tab:not(.oh-api-tab--active):hover {
+  color: #7EC8FF;
+  background: rgba(0, 125, 255, 0.12);
+}
+
+/* 暗色下 404 页标题渐变提亮 */
+.dark .oh-404-title {
+  background: linear-gradient(135deg, #4DA6FF 0%, #B388FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* 高对比度偏好：进一步拉开对比（WCAAA） */
+@media (prefers-contrast: more) {
+  .vp-doc a {
+    text-decoration: underline;
+  }
+
+  .vp-doc table th {
+    border-bottom-width: 2.5pt;
+  }
+
+  .dark .vp-doc code {
+    color: #A8D8FF;
+  }
+
+  .dark .vp-doc a {
+    color: #7EC8FF;
+  }
+}
+
+/* ========== 37. 无障碍 a11y（P2-20） ========== */
+
+/* 焦点环：品牌色，键盘导航清晰可见 */
+:focus-visible {
+  outline: 2px solid var(--oh-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.dark :focus-visible {
+  outline-color: #4DA6FF;
+}
+
+/* 移除鼠标点击的焦点环（仅保留键盘） */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Skip to content：键盘用户跳过导航直达内容 */
+.oh-skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  z-index: 999;
+  padding: 8px 16px;
+  background: var(--oh-brand);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  border-radius: 0 0 var(--oh-radius-md) 0;
+  transition: top 0.2s ease;
+}
+
+.oh-skip-link:focus {
+  top: 0;
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+/* 减少动态偏好：全局降级所有动画/过渡 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .VPHome::after {
+    animation: none;
+  }
+}
+
+/* 强制深色模式偏好（系统级）：确保主题切换按钮可用 */
+@media (prefers-color-scheme: dark) {
+  .VPNav {
+    border-bottom-color: var(--oh-border-color);
+  }
+}
+
+/* 屏幕阅读器专用文本（视觉隐藏但可读取） */
+.vp-doc .sr-only,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 装饰性图片/图标对读屏器隐藏（需手动加 aria-hidden） */
+.vp-doc [aria-hidden='true'] {
+  pointer-events: none;
+}
+
+/* 表格语义：确保 th 有 scope（VitePress 自动生成，此处补充悬停可访问性） */
+.vp-doc table th[scope='col']:hover,
+.vp-doc table th[scope='row']:hover {
+  cursor: default;
+}
+
+/* 按钮/链接最小触控目标（移动端 a11y ≥ 44x44） */
+@media (max-width: 768px) {
+  .vp-doc button,
+  .vp-doc .action-button,
+  .oh-api-tab,
+  .oh-404-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* 打印时焦点环无意义，移除 */
+@media print {
+  :focus-visible {
+    outline: none;
+  }
+}
+
+/* ========== 22. API 模块切换 tab（P0-4） ========== */
+.oh-api-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 28px;
+  padding: 6px;
+  background: var(--oh-bg-secondary);
+  border: 1px solid var(--oh-border-color);
+  border-radius: var(--oh-radius-md);
+}
+
+.dark .oh-api-tabs {
+  background: var(--oh-bg-secondary);
+  border-color: var(--oh-border-color);
+}
+
+.oh-api-tab {
+  flex: 1 1 auto;
+  min-width: 120px;
+  padding: 8px 14px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--oh-text-secondary);
+  text-decoration: none;
+  border-radius: var(--oh-radius-sm);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.oh-api-tab:hover {
+  color: var(--oh-brand);
+  background: var(--oh-brand-bg);
+  border-color: var(--oh-brand-light);
+  transform: translateY(-1px);
+}
+
+.oh-api-tab--active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--oh-brand) 0%, var(--oh-brand-dark) 100%);
+  font-weight: 600;
+  box-shadow: var(--oh-shadow-sm);
+}
+
+.oh-api-tab--active:hover {
+  color: #fff;
+  background: linear-gradient(135deg, var(--oh-brand-light) 0%, var(--oh-brand) 100%);
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .oh-api-tabs {
+    gap: 6px;
+    padding: 5px;
+  }
+
+  .oh-api-tab {
+    min-width: calc(50% - 6px);
+    font-size: 0.8rem;
+    padding: 7px 10px;
+  }
+}
+
+/* ========== 23. 代码块增强（P1-5） ========== */
+
+/* 复制按钮品牌色悬停 */
+.vp-doc div[class*='language-'] > div.lang {
+  color: var(--oh-text-muted);
+  transition: color 0.2s ease;
+}
+
+.vp-doc div[class*='language-']:hover > div.lang {
+  color: var(--oh-brand);
+}
+
+.vp-doc div[class*='language-'] > div.copy button {
+  border-radius: var(--oh-radius-sm);
+  transition: all 0.2s ease;
+  font-size: 0.75rem;
+}
+
+.vp-doc div[class*='language-'] > div.copy button:hover {
+  background: var(--oh-brand-bg);
+  color: var(--oh-brand);
+  border-color: var(--oh-brand-light);
+}
+
+.vp-doc div[class*='language-'] > div.copy button.copied {
+  color: var(--oh-accent-green);
+  border-color: var(--oh-accent-green);
+}
+
+/* 长代码横向滚动提示（右侧渐隐遮罩） */
+.vp-doc div[class*='language-'] {
+  position: relative;
+}
+
+.vp-doc div[class*='language-'] pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--oh-border-color) transparent;
+}
+
+.vp-doc div[class*='language-'] pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.vp-doc div[class*='language-'] pre::-webkit-scrollbar-thumb {
+  background: var(--oh-border-color);
+  border-radius: 3px;
+}
+
+.vp-doc div[class*='language-'] pre::-webkit-scrollbar-thumb:hover {
+  background: var(--oh-brand-light);
+}
+
+/* 行号样式（VitePress 内置行号功能激活时） */
+.vp-doc div[class*='language-'].has-line-numbers pre {
+  counter-reset: line;
+}
+
+.vp-doc div[class*='language-'].has-line-numbers .line-numbers-wrapper {
+  border-right: 1px solid var(--oh-border-color);
+  background: var(--oh-bg-tertiary);
+}
+
+.vp-doc div[class*='language-'].has-line-numbers .line-number {
+  color: var(--oh-text-muted);
+  font-size: 0.8em;
+  user-select: none;
+}
+
+/* ========== 24. 表格移动端适配（P1-6） ========== */
+
+/* 宽表格横向滚动容器（VitePress 自动包裹 .vp-doc table 的父级） */
+@media (max-width: 768px) {
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .vp-doc table::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  .vp-doc table::-webkit-scrollbar-thumb {
+    background: var(--oh-border-color);
+    border-radius: 3px;
+  }
+
+  /* 首列冻结提示：滚动时首列保持可见的视觉暗示 */
+  .vp-doc table th:first-child,
+  .vp-doc table td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--oh-bg-primary);
+    z-index: 1;
+  }
+
+  .vp-doc table th:first-child {
+    background: var(--oh-brand-bg);
+  }
+
+  .dark .vp-doc table td:first-child {
+    background: var(--oh-bg-primary);
+  }
+
+  /* 滚动阴影提示（右侧渐隐） */
+  .vp-doc table {
+    background:
+      linear-gradient(to right, var(--oh-bg-primary) 30%, transparent),
+      linear-gradient(to left, var(--oh-bg-primary) 30%, transparent),
+      radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.12), transparent),
+      radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.12), transparent);
+    background-position: 0 0, 100% 0, 0 0, 100% 0;
+    background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+    background-repeat: no-repeat;
+    background-attachment: local, local, scroll, scroll;
+  }
+}
+
+/* ========== 25. 锚点标题悬停链接（P1-7） ========== */
+
+.vp-doc h2 .header-anchor,
+.vp-doc h3 .header-anchor,
+.vp-doc h4 .header-anchor {
+  opacity: 0;
+  margin-left: 8px;
+  border-bottom: none !important;
+  transition: opacity 0.2s ease, color 0.2s ease;
+  font-weight: 400;
+}
+
+.vp-doc h2:hover .header-anchor,
+.vp-doc h3:hover .header-anchor,
+.vp-doc h4:hover .header-anchor,
+.vp-doc .header-anchor:focus {
+  opacity: 1;
+  color: var(--oh-brand);
+}
+
+.vp-doc .header-anchor:hover {
+  color: var(--oh-brand-dark);
+}
+
+.dark .vp-doc .header-anchor:hover {
+  color: var(--oh-brand-light);
+}
+
+/* 锚点跳转后的目标标题高亮闪烁 */
+@keyframes oh-anchor-flash {
+  0% { background: var(--oh-brand-bg); }
+  100% { background: transparent; }
+}
+
+.vp-doc h2:target,
+.vp-doc h3:target,
+.vp-doc h4:target {
+  animation: oh-anchor-flash 1.2s ease-out;
+  border-radius: var(--oh-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc h2:target,
+  .vp-doc h3:target,
+  .vp-doc h4:target {
+    animation: none;
+  }
+}
+
+/* ========== 26. 阅读进度条（P1-8，纯 CSS scroll-driven） ========== */
+
+/*
+ * 实现原理：
+ * - VitePress 文档页滚动容器是 .vp-doc 的父级 main 区域，
+ *   实际滚动发生在 window/document 上，用 :root 作 scroll() 源。
+ * - 通过 ::backdrop 不可行（非 fullscreen），改用固定定位伪元素：
+ *   在 VPDoc 容器上用 ::before 画进度条，animation-timeline: scroll() 驱动。
+ * - 不支持 scroll-driven animations 的浏览器自动降级为隐藏（零干扰）。
+ */
+@supports (animation-timeline: scroll()) {
+  .VPDoc {
+    position: relative;
+  }
+
+  /* 进度条轨道：固定于导航栏正下方 */
+  .VPDoc::before {
+    content: '';
+    position: fixed;
+    top: var(--vp-nav-height);
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 100;
+    pointer-events: none;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--oh-brand) 0%, var(--oh-accent-purple) 100%);
+    animation: oh-read-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes oh-read-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* 首页（VPHome）不显示进度条 */
+  .VPHome::before {
+    display: none;
+  }
+
+  /* 减少动态偏好：进度条保留但去掉渐变动画感（即时跟随滚动本身无动画延迟） */
+  @media (prefers-reduced-motion: reduce) {
+    .VPDoc::before {
+      animation-duration: 1ms;
+    }
+  }
+}
+
+/* 不支持 scroll-driven 的浏览器：完全隐藏，无残留 */
+@supports not (animation-timeline: scroll()) {
+  .VPDoc::before {
+    display: none;
+  }
+}
+
+/* ========== 27. TOC 大纲优化（P1-9） ========== */
+
+/* 大纲标题样式强化 */
+.VPDocOutlinePlaceholder {
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--oh-text-muted);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--oh-border-color);
+  margin-bottom: 8px;
+}
+
+/* 大纲项：左侧指示条 + 激活态 */
+.VPDocOutlineItem .link {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  padding: 4px 10px;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--oh-radius-sm) var(--oh-radius-sm) 0;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  color: var(--oh-text-secondary);
+}
+
+.VPDocOutlineItem .link:hover {
+  color: var(--oh-brand);
+  border-left-color: var(--oh-brand-light);
+  background: var(--oh-brand-bg);
+}
+
+/* 激活项：品牌色 + 指示条 + 轻微背景 */
+.VPDocOutlineItem.active > .link,
+.VPDocOutlineItem .link.active {
+  color: var(--oh-brand);
+  font-weight: 600;
+  border-left-color: var(--oh-brand);
+  background: var(--oh-brand-bg);
+}
+
+.dark .VPDocOutlineItem.active > .link,
+.dark .VPDocOutlineItem .link.active {
+  color: var(--oh-brand-light);
+}
+
+/* 层级缩进视觉 differentiation */
+.VPDocOutlineItem.level-3 > .link {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+/* ========== 28. 图片/SVG 查看增强（P1-10） ========== */
+
+/* 架构图等 SVG：居中 + 圆角 + 阴影 + 悬停提升 */
+.vp-doc img[src$='.svg'],
+.vp-doc img:not([src*='badge']) {
+  border-radius: var(--oh-radius-md);
+  box-shadow: var(--oh-shadow-sm);
+  margin: 1.5em auto;
+  display: block;
+  max-width: 100%;
+  height: auto;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vp-doc img[src$='.svg']:hover,
+.vp-doc img:not([src*='badge']):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--oh-shadow-md);
+}
+
+/* 暗色模式下 SVG 背景适配：加浅色衬底避免深色图形不可见 */
+.dark .vp-doc img[src$='.svg'] {
+  background: #ffffff;
+  padding: 12px;
+  border: 1px solid var(--oh-border-color);
+}
+
+/* 图片说明文字（紧跟图片的 em/小字） */
+.vp-doc img + em,
+.vp-doc img + p > em:only-child {
+  display: block;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--oh-text-muted);
+  margin-top: -0.5em;
+  margin-bottom: 1.5em;
+  font-style: normal;
+}
+
+/* 点击放大：纯 CSS :target 方案（无需 JS）
+ * 用法：给图片包一层 <a href="#img-zoom">，CSS 提供放大态。
+ * 此处提供通用放大容器样式，配合 markdown 中可选使用。 */
+.oh-img-zoom-target {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+  cursor: zoom-out;
+}
+
+.oh-img-zoom-target img {
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: var(--oh-radius-md);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  background: #ffffff;
+  padding: 16px;
+}
+
+/* ========== 29. 上一页/下一页导航图标（P1-11） ========== */
+
+.VPDocFooter .prev-next {
+  border-top: 1px solid var(--oh-border-color);
+  padding-top: 24px;
+  margin-top: 48px;
+  gap: 16px;
+}
+
+.VPDocFooter .prev-next a {
+  border-radius: var(--oh-radius-md);
+  border: 1px solid var(--oh-border-color);
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.VPDocFooter .prev-next a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--oh-brand) 0%, var(--oh-accent-purple) 100%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.VPDocFooter .prev-next a:hover {
+  border-color: var(--oh-brand);
+  box-shadow: var(--oh-shadow-sm);
+  transform: translateY(-2px);
+}
+
+.VPDocFooter .prev-next a:hover::before {
+  opacity: 1;
+}
+
+/* 上下页文字标签品牌化 */
+.VPDocFooter .prev-next .text {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--oh-text-muted);
+  font-weight: 600;
+}
+
+.VPDocFooter .prev-next a:hover .text {
+  color: var(--oh-brand);
+}
+
+.VPDocFooter .prev-next .info {
+  color: var(--oh-text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ========== 30. 搜索框快捷键提示强化（P1-12） ========== */
+
+/* VitePress 内置本地搜索按钮：⌘K 徽标样式强化 */
+.VPNavBarSearch .DocSearch-Button,
+.VPNavBarSearch button DocSearch-Button {
+  border-radius: var(--oh-radius-md);
+  border: 1px solid var(--oh-border-color);
+  background: var(--oh-bg-secondary);
+  transition: all 0.2s ease;
+  min-width: 200px;
+}
+
+.VPNavBarSearch .DocSearch-Button:hover,
+.VPNavBarSearch button:hover {
+  border-color: var(--oh-brand);
+  box-shadow: var(--oh-shadow-sm);
+  background: var(--oh-brand-bg);
+}
+
+/* 快捷键徽标（⌘K / Ctrl K）品牌色 */
+.VPNavBarSearch .DocSearch-Button-Keys,
+.VPNavBarSearch .DocSearch-Button-Container svg {
+  color: var(--oh-text-muted);
+}
+
+.VPNavBarSearch .DocSearch-Button:hover .DocSearch-Button-Keys {
+  color: var(--oh-brand);
+}
+
+.VPNavBarSearch .DocSearch-Button-Key {
+  border: 1px solid var(--oh-border-color);
+  border-radius: 4px;
+  background: var(--oh-bg-tertiary);
+  font-family: var(--oh-font-mono);
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  box-shadow: 0 1px 0 var(--oh-border-color);
+}
+
+/* 搜索模态框：圆角 + 阴影 + 品牌聚焦色 */
+.VPLocalSearchBox .search-input:focus {
+  border-color: var(--oh-brand);
+  box-shadow: 0 0 0 3px var(--oh-brand-bg);
+}
+
+.VPLocalSearchBox .suggestions {
+  border-radius: var(--oh-radius-lg);
+  box-shadow: var(--oh-shadow-lg);
+  border: 1px solid var(--oh-border-color);
+}
+
+.VPLocalSearchBox .suggestion.selected {
+  background: var(--oh-brand-bg);
+  border-left: 3px solid var(--oh-brand);
+}
+
+/* 移动端搜索按钮精简 */
+@media (max-width: 768px) {
+  .VPNavBarSearch .DocSearch-Button {
+    min-width: auto;
+    padding: 8px;
+  }
+
+  .VPNavBarSearch .DocSearch-Button-Keys,
+  .VPNavBarSearch .DocSearch-Button-Placeholder {
+    display: none;
+  }
+}
+
+/* ========== 31. 页面切换过渡动画（P2-13） ========== */
+
+/* 文档内容区淡入：路由切换时减少生硬感 */
+@keyframes oh-page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.VPDoc .vp-doc {
+  animation: oh-page-fade-in 0.25s ease-out;
+}
+
+/* 首页 hero 区域入场动画 */
+@keyframes oh-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.VPHero .main {
+  animation: oh-hero-enter 0.4s ease-out;
+}
+
+.VPHero .tagline {
+  animation: oh-hero-enter 0.4s ease-out 0.08s both;
+}
+
+.VPHero .actions {
+  animation: oh-hero-enter 0.4s ease-out 0.16s both;
+}
+
+/* 特性卡片错峰入场 */
+.VPFeature {
+  animation: oh-hero-enter 0.4s ease-out both;
+}
+
+.VPFeatures .VPFeature:nth-child(1) { animation-delay: 0.20s; }
+.VPFeatures .VPFeature:nth-child(2) { animation-delay: 0.26s; }
+.VPFeatures .VPFeature:nth-child(3) { animation-delay: 0.32s; }
+.VPFeatures .VPFeature:nth-child(4) { animation-delay: 0.38s; }
+.VPFeatures .VPFeature:nth-child(5) { animation-delay: 0.44s; }
+.VPFeatures .VPFeature:nth-child(6) { animation-delay: 0.50s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .VPDoc .vp-doc,
+  .VPHero .main,
+  .VPHero .tagline,
+  .VPHero .actions,
+  .VPFeature {
+    animation: none;
+  }
+}
+
+/* ========== 32. 侧边栏分组折叠动画（P2-14） ========== */
+
+/* 分组标题悬停反馈 */
+.VPSidebarItem.level-0 > .item .indicator {
+  transition: transform 0.25s ease;
+}
+
+.VPSidebarItem.level-0.expanded > .item .indicator {
+  transform: rotate(90deg);
+}
+
+/* 折叠内容高度过渡（VitePress 用 v-show，这里补充 opacity 过渡） */
+.VPSidebarItem .items > .VPSidebarItem {
+  transition: opacity 0.2s ease;
+}
+
+/* 侧边栏滚动条细化 */
+.VPSidebar ::-webkit-scrollbar {
+  width: 5px;
+}
+
+.VPSidebar ::-webkit-scrollbar-thumb {
+  background: var(--oh-border-color);
+  border-radius: 3px;
+}
+
+.VPSidebar ::-webkit-scrollbar-thumb:hover {
+  background: var(--oh-brand-light);
+}
+
+/* ========== 33. Hero 区域动态网格背景（P2-15，纯 CSS 零依赖） ========== */
+
+/* 在首页渐变背景上叠加微弱动态网格（CSS 渐变画线 + 缓慢平移） */
+@keyframes oh-grid-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 48px 48px, 48px 48px; }
+}
+
+.VPHome::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(to right, rgba(0, 125, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 125, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: oh-grid-drift 60s linear infinite;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+}
+
+.dark .VPHome::after {
+  opacity: 0.25;
+  background-image:
+    linear-gradient(to right, rgba(77, 166, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 166, 255, 0.06) 1px, transparent 1px);
+}
+
+/* 网格在内容之下、渐变之上 */
+.VPHome > .content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHome::after {
+    animation: none;
+  }
+}
+
+/* ========== 34. 特性图标品牌色统一（P2-16） ========== */
+
+/* 首页 features 的 emoji 图标：加品牌色圆形衬底 */
+.VPFeature .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--oh-brand-bg);
+  border: 1px solid rgba(0, 125, 255, 0.15);
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+  transition: all 0.3s ease;
+}
+
+.dark .VPFeature .icon {
+  background: rgba(0, 125, 255, 0.12);
+  border-color: rgba(77, 166, 255, 0.2);
+}
+
+.VPFeature:hover .icon {
+  background: linear-gradient(135deg, rgba(0, 125, 255, 0.15) 0%, rgba(124, 77, 255, 0.15) 100%);
+  border-color: var(--oh-brand-light);
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 4px 14px rgba(0, 125, 255, 0.2);
+}
+
+/* ========== 35. 页脚社交图标品牌色（P2-17） ========== */
+
+.VPFooter .social-links a {
+  transition: all 0.2s ease;
+  border-radius: var(--oh-radius-sm);
+  padding: 4px;
+}
+
+.VPFooter .social-links a:hover {
+  color: var(--oh-brand);
+  background: var(--oh-brand-bg);
+  transform: translateY(-2px);
+}
+
+.dark .VPFooter .social-links a:hover {
+  color: var(--oh-brand-light);
+}
+
+/* 页脚消息区排版细化 */
+.VPFooter .message {
+  letter-spacing: 0.01em;
+}
+
+.VPFooter .copyright {
+  opacity: 0.75;
 }

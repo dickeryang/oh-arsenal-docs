@@ -5,7 +5,7 @@
 [![AtomGit](https://img.shields.io/badge/AtomGit-仓库-blue)](https://atomgit.com/dickeryang/oh-arsenal)
 [![GitHub](https://img.shields.io/badge/GitHub-镜像-lightgrey)](https://github.com/dickeryang/oh-arsenal)
 [![VitePress](https://img.shields.io/badge/VitePress-1.6.4-646EFF)](https://vitepress.dev/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green)](../oh-arsenal/LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green)](https://atomgit.com/dickeryang/oh-arsenal/blob/master/LICENSE)
 
 ---
 
@@ -45,7 +45,7 @@ npm install
 npm run docs:dev
 ```
 
-访问 http://localhost:5173 预览。
+访问 `http://localhost:5173` 预览。
 
 ### 可用命令
 
@@ -137,7 +137,7 @@ oh-arsenal-docs/
 
 ## 📄 许可证
 
-本项目文档采用 [Apache License 2.0](../oh-arsenal/LICENSE) 开源，与 OH-Arsenal 主项目保持一致。
+本项目文档采用 [Apache License 2.0](https://atomgit.com/dickeryang/oh-arsenal/blob/master/LICENSE) 开源，与 OH-Arsenal 主项目保持一致。
 
 ---
 

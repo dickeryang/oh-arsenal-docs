@@ -34,6 +34,42 @@ for f in "$DEST_DIR"/guide/*.md; do
   sed -i '' 's|\.\./\.\./samples/\([a-z-]*\)/|/samples/\1|g' "$f"
 done
 
+# 为 API 页注入顶部模块快捷切换 tab（仅文档站需要，源仓库不注入）
+inject_api_tabs() {
+  local file="$1"
+  local current="$2"
+  [ -f "$file" ] || return 0
+  # 幂等：已注入过则跳过
+  grep -q 'oh-api-tabs' "$file" && return 0
+
+  # 生成切换条 HTML 到临时文件（避免 awk -v 多行字符串限制）
+  local tmp_tabs="$DEST_DIR/.api-tabs.tmp"
+  {
+    echo '<div class="oh-api-tabs" role="navigation" aria-label="API 模块切换">'
+    echo "  <a class=\"oh-api-tab$( { [ "$current" = "inject" ] && echo ' oh-api-tab--active'; } || true)\" href=\"/api/inject\">oh-inject 依赖注入</a>"
+    echo "  <a class=\"oh-api-tab$( { [ "$current" = "state" ] && echo ' oh-api-tab--active'; } || true)\" href=\"/api/state\">oh-state 状态管理</a>"
+    echo "  <a class=\"oh-api-tab$( { [ "$current" = "bridge" ] && echo ' oh-api-tab--active'; } || true)\" href=\"/api/bridge\">oh-bridge 事件总线</a>"
+    echo "  <a class=\"oh-api-tab$( { [ "$current" = "persist" ] && echo ' oh-api-tab--active'; } || true)\" href=\"/api/persist\">oh-persist 持久化</a>"
+    echo '</div>'
+  } > "$tmp_tabs"
+
+  # 在首个 H1 标题行后插入临时文件内容（head/cat/tail 纯 POSIX 拼接，跨平台可靠）
+  local h1_line
+  h1_line=$(grep -n '^# ' "$file" | head -1 | cut -d: -f1)
+  [ -n "$h1_line" ] || { rm -f "$tmp_tabs"; return 0; }
+  {
+    head -n "$h1_line" "$file"
+    cat "$tmp_tabs"
+    tail -n +"$((h1_line + 1))" "$file"
+  } > "$file.tmp" && mv "$file.tmp" "$file"
+  rm -f "$tmp_tabs"
+}
+
+inject_api_tabs "$DEST_DIR/api/inject.md" "inject"
+inject_api_tabs "$DEST_DIR/api/state.md" "state"
+inject_api_tabs "$DEST_DIR/api/bridge.md" "bridge"
+inject_api_tabs "$DEST_DIR/api/persist.md" "persist"
+
 # 同步示例 README 为示例页
 cp "$SRC_DIR/samples/counter/README.md" "$DEST_DIR/samples/counter.md"
 cp "$SRC_DIR/samples/todo-list/README.md" "$DEST_DIR/samples/todo-list.md"
