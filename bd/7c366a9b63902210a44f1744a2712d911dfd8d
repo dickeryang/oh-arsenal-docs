@@ -1,0 +1,24 @@
+.gitignore
+  h_4459119a07b1c2 1-27
+.vitepress/config.mts
+  h_4459119a07b1c2 1-138
+index.md
+  h_4459119a07b1c2 1-112
+package-lock.json
+  h_4459119a07b1c2 1-2519
+package.json
+  h_4459119a07b1c2 1-15
+scripts/sync-docs.sh
+  h_4459119a07b1c2 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bd7c366a9b63902210a44f1744a2712d911dfd8d",
+  "prompts": {},
+  "humans": {
+    "h_4459119a07b1c2": {
+      "author": "行者 <dickeryang@foxmail.com>"
+    }
+  }
+}
