@@ -1,0 +1,24 @@
+.vitepress/config.mts
+  h_4459119a07b1c2 11-14,90-119
+.vitepress/theme/custom.css
+  h_4459119a07b1c2 571,573,578-587,591,593-596,599-607,612-1663
+404.md
+  h_4459119a07b1c2 1-211
+README.md
+  h_4459119a07b1c2 8,48,140
+index.md
+  h_4459119a07b1c2 103-192
+scripts/sync-docs.sh
+  h_4459119a07b1c2 37-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "186193712e56edf4efb4df02365d4d90303f8058",
+  "prompts": {},
+  "humans": {
+    "h_4459119a07b1c2": {
+      "author": "行者 <dickeryang@foxmail.com>"
+    }
+  }
+}
