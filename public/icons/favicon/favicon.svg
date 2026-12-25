@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#007DFF"/>
+      <stop offset="100%" stop-color="#7C4DFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- favicon 简化版：六边形 + 中心箭头（小尺寸下更清晰） -->
+  <polygon points="256,32 450,144 450,368 256,480 62,368 62,144"
+           fill="url(#brandGrad)" stroke="none"/>
+
+  <g fill="#FFFFFF" fill-opacity="0.95">
+    <path d="M 256 140 L 300 185 L 280 185 L 280 230 L 232 230 L 232 185 L 212 185 Z"/>
+    <path d="M 372 256 L 327 300 L 327 280 L 282 280 L 282 232 L 327 232 L 327 212 Z"/>
+    <path d="M 256 372 L 212 327 L 232 327 L 232 282 L 280 282 L 280 327 L 300 327 Z"/>
+    <path d="M 140 256 L 185 212 L 185 232 L 230 232 L 230 280 L 185 280 L 185 300 Z"/>
+  </g>
+
+  <circle cx="256" cy="256" r="16" fill="#FFFFFF" fill-opacity="0.9"/>
+</svg>

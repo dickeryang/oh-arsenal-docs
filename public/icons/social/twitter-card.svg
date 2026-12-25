@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1628"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#007DFF"/>
+      <stop offset="100%" stop-color="#7C4DFF"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#007DFF"/>
+      <stop offset="100%" stop-color="#7C4DFF"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#007DFF" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#007DFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 深色背景 -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+
+  <!-- 装饰光晕 -->
+  <circle cx="950" cy="315" r="400" fill="url(#glowGrad)"/>
+  <circle cx="200" cy="100" r="250" fill="url(#glowGrad)" opacity="0.5"/>
+
+  <!-- 网格装饰线 -->
+  <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="157" x2="1200" y2="157"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="472" x2="1200" y2="472"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+  </g>
+
+  <!-- 左侧 Logo（放大版六边形+箭头） -->
+  <g transform="translate(80, 165) scale(0.586)">
+    <polygon points="256,32 450,144 450,368 256,480 62,368 62,144"
+             fill="url(#brandGrad)" stroke="none"/>
+    <polygon points="256,72 410,164 410,348 256,440 102,348 102,164"
+             fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="3"/>
+    <g fill="#FFFFFF" fill-opacity="0.92">
+      <path d="M 256 140 L 300 185 L 280 185 L 280 230 L 232 230 L 232 185 L 212 185 Z"/>
+      <path d="M 372 256 L 327 300 L 327 280 L 282 280 L 282 232 L 327 232 L 327 212 Z"/>
+      <path d="M 256 372 L 212 327 L 232 327 L 232 282 L 280 282 L 280 327 L 300 327 Z"/>
+      <path d="M 140 256 L 185 212 L 185 232 L 230 232 L 230 280 L 185 280 L 185 300 Z"/>
+    </g>
+    <circle cx="256" cy="256" r="18" fill="#FFFFFF" fill-opacity="0.9"/>
+    <circle cx="256" cy="256" r="10" fill="url(#brandGrad)"/>
+  </g>
+
+  <!-- 主标题 -->
+  <text x="420" y="250" font-family="'SF Pro Display', -apple-system, 'Segoe UI', 'PingFang SC', sans-serif"
+        font-size="72" font-weight="800" fill="url(#textGrad)" letter-spacing="-2">
+    OH-Arsenal
+  </text>
+
+  <!-- 副标题 -->
+  <text x="422" y="310" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'PingFang SC', sans-serif"
+        font-size="32" font-weight="500" fill="#E2E8F0" letter-spacing="0.5">
+    ArkTS 高性能状态管理与依赖注入框架
+  </text>
+
+  <!-- 特性标签 -->
+  <g font-family="'SF Pro Text', -apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="500">
+    <rect x="422" y="360" width="140" height="44" rx="22" fill="#007DFF" fill-opacity="0.15" stroke="#007DFF" stroke-width="1.5"/>
+    <text x="492" y="388" text-anchor="middle" fill="#4DA6FF">状态管理</text>
+
+    <rect x="582" y="360" width="140" height="44" rx="22" fill="#7C4DFF" fill-opacity="0.15" stroke="#7C4DFF" stroke-width="1.5"/>
+    <text x="652" y="388" text-anchor="middle" fill="#B388FF">依赖注入</text>
+
+    <rect x="742" y="360" width="140" height="44" rx="22" fill="#00C853" fill-opacity="0.15" stroke="#00C853" stroke-width="1.5"/>
+    <text x="812" y="388" text-anchor="middle" fill="#69F0AE">事件总线</text>
+
+    <rect x="902" y="360" width="140" height="44" rx="22" fill="#FF9100" fill-opacity="0.15" stroke="#FF9100" stroke-width="1.5"/>
+    <text x="972" y="388" text-anchor="middle" fill="#FFAB40">持久化</text>
+  </g>
+
+  <!-- 底部信息 -->
+  <text x="422" y="460" font-family="'SF Pro Text', -apple-system, 'PingFang SC', sans-serif"
+        font-size="22" font-weight="400" fill="#718096" letter-spacing="0.3">
+    填补 OpenHarmony 生态空白 · Apache License 2.0
+  </text>
+
+  <!-- 仓库地址 -->
+  <text x="422" y="500" font-family="'SF Mono', 'Fira Code', monospace"
+        font-size="18" font-weight="400" fill="#4A5568" letter-spacing="0.2">
+    atomgit.com/dickeryang/oh-arsenal
+  </text>
+
+  <!-- 右下角装饰六边形 -->
+  <g transform="translate(1080, 520) scale(0.15)" opacity="0.3">
+    <polygon points="256,32 450,144 450,368 256,480 62,368 62,144"
+             fill="none" stroke="#007DFF" stroke-width="8"/>
+  </g>
+  <g transform="translate(1130, 560) scale(0.1)" opacity="0.2">
+    <polygon points="256,32 450,144 450,368 256,480 62,368 62,144"
+             fill="none" stroke="#7C4DFF" stroke-width="8"/>
+  </g>
+</svg>

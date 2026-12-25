@@ -10,13 +10,30 @@ export default defineConfig({
   srcExclude: ['scripts/**', 'node_modules/**'],
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    // favicon 全套（现代浏览器 + 传统兼容 + iOS）
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/icons/favicon/favicon.svg' }],
+    ['link', { rel: 'alternate icon', type: 'image/x-icon', href: '/icons/favicon/favicon.ico' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/icons/favicon/apple-touch-icon.png' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/icons/favicon/favicon-32x32.png' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/icons/favicon/favicon-16x16.png' }],
+    // PWA 图标
+    ['link', { rel: 'manifest', href: '/manifest.webmanifest' }],
+    // 主题色与生成器
     ['meta', { name: 'theme-color', content: '#007DFF' }],
     ['meta', { name: 'generator', content: 'VitePress' }],
+    // Open Graph 社交分享
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:title', content: 'OH-Arsenal — ArkTS 状态管理与依赖注入框架' }],
+    ['meta', { property: 'og:description', content: '填补 OpenHarmony 生态空白：状态管理 + 依赖注入 + 事件总线 + 持久化' }],
+    ['meta', { property: 'og:image', content: '/icons/social/og-image.png' }],
+    ['meta', { property: 'og:url', content: 'https://atomgit.com/dickeryang/oh-arsenal-docs' }],
+    // Twitter Card
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: '/icons/social/twitter-card.png' }],
   ],
 
   themeConfig: {
-    logo: '/logo.svg',
+    logo: '/icons/logo/logo-icon.svg',
     siteTitle: 'OH-Arsenal',
 
     nav: [

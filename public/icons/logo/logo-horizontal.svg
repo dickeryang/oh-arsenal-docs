@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#007DFF"/>
+      <stop offset="100%" stop-color="#7C4DFF"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#007DFF"/>
+      <stop offset="100%" stop-color="#7C4DFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 左侧图标（缩小版六边形+箭头） -->
+  <g transform="translate(20, 20) scale(0.3125)">
+    <polygon points="256,32 450,144 450,368 256,480 62,368 62,144"
+             fill="url(#brandGrad)" stroke="none"/>
+    <polygon points="256,72 410,164 410,348 256,440 102,348 102,164"
+             fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="3"/>
+    <g fill="#FFFFFF" fill-opacity="0.9">
+      <path d="M 256 140 L 300 185 L 280 185 L 280 230 L 232 230 L 232 185 L 212 185 Z"/>
+      <path d="M 372 256 L 327 300 L 327 280 L 282 280 L 282 232 L 327 232 L 327 212 Z"/>
+      <path d="M 256 372 L 212 327 L 232 327 L 232 282 L 280 282 L 280 327 L 300 327 Z"/>
+      <path d="M 140 256 L 185 212 L 185 232 L 230 232 L 230 280 L 185 280 L 185 300 Z"/>
+    </g>
+    <circle cx="256" cy="256" r="18" fill="#FFFFFF" fill-opacity="0.9"/>
+    <circle cx="256" cy="256" r="10" fill="url(#brandGrad)"/>
+  </g>
+
+  <!-- 文字 OH-Arsenal -->
+  <text x="190" y="105" font-family="'SF Pro Display', -apple-system, 'Segoe UI', 'PingFang SC', sans-serif"
+        font-size="64" font-weight="800" fill="url(#textGrad)" letter-spacing="-1">
+    OH-Arsenal
+  </text>
+
+  <!-- 副标题 -->
+  <text x="192" y="150" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'PingFang SC', sans-serif"
+        font-size="24" font-weight="500" fill="#546E7A" letter-spacing="0.5">
+    ArkTS State Management &amp; DI Framework
+  </text>
+</svg>

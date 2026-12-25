@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#007DFF"/>
+      <stop offset="100%" stop-color="#7C4DFF"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 外六边形（蜂巢/军械库象征） -->
+  <polygon points="256,32 450,144 450,368 256,480 62,368 62,144"
+           fill="url(#brandGrad)" stroke="none"/>
+
+  <!-- 内六边形高光 -->
+  <polygon points="256,72 410,164 410,348 256,440 102,348 102,164"
+           fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="3"/>
+
+  <!-- 中心循环箭头（状态流动/依赖注入闭环） -->
+  <g fill="url(#arrowGrad)">
+    <!-- 上箭头 -->
+    <path d="M 256 140 L 300 185 L 280 185 L 280 230 L 232 230 L 232 185 L 212 185 Z"/>
+    <!-- 右箭头 -->
+    <path d="M 372 256 L 327 300 L 327 280 L 282 280 L 282 232 L 327 232 L 327 212 Z"/>
+    <!-- 下箭头 -->
+    <path d="M 256 372 L 212 327 L 232 327 L 232 282 L 280 282 L 280 327 L 300 327 Z"/>
+    <!-- 左箭头 -->
+    <path d="M 140 256 L 185 212 L 185 232 L 230 232 L 230 280 L 185 280 L 185 300 Z"/>
+  </g>
+
+  <!-- 中心圆点（状态节点） -->
+  <circle cx="256" cy="256" r="18" fill="#FFFFFF" fill-opacity="0.9"/>
+  <circle cx="256" cy="256" r="10" fill="url(#brandGrad)"/>
+</svg>
