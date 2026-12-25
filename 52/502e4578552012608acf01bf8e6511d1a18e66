@@ -1,0 +1,54 @@
+.vitepress/config.mts
+  h_4459119a07b1c2 13-21,24-32,36
+public/icons/ICON_DESIGN.md
+  h_4459119a07b1c2 1-55
+public/icons/favicon/favicon.svg
+  h_4459119a07b1c2 1-21
+public/icons/logo/logo-horizontal.svg
+  h_4459119a07b1c2 1-40
+public/icons/logo/logo-icon.svg
+  h_4459119a07b1c2 1-21
+public/icons/logo/logo-mono.svg
+  h_4459119a07b1c2 1-14
+public/icons/logo/logo-primary.svg
+  h_4459119a07b1c2 1-36
+public/icons/pwa/pwa-icon.svg
+  h_4459119a07b1c2 1-21
+public/icons/pwa/pwa-maskable.svg
+  h_4459119a07b1c2 1-23
+public/icons/social/og-image.svg
+  h_4459119a07b1c2 1-102
+public/icons/social/twitter-card.svg
+  h_4459119a07b1c2 1-102
+public/icons/ui/ui-backtotop.svg
+  h_4459119a07b1c2 1-4
+public/icons/ui/ui-close.svg
+  h_4459119a07b1c2 1-4
+public/icons/ui/ui-code.svg
+  h_4459119a07b1c2 1-4
+public/icons/ui/ui-download.svg
+  h_4459119a07b1c2 1-5
+public/icons/ui/ui-layers.svg
+  h_4459119a07b1c2 1-5
+public/icons/ui/ui-menu.svg
+  h_4459119a07b1c2 1-5
+public/icons/ui/ui-search.svg
+  h_4459119a07b1c2 1-4
+public/icons/ui/ui-theme-dark.svg
+  h_4459119a07b1c2 1-3
+public/icons/ui/ui-theme-light.svg
+  h_4459119a07b1c2 1-11
+public/manifest.webmanifest
+  h_4459119a07b1c2 1-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "52502e4578552012608acf01bf8e6511d1a18e66",
+  "prompts": {},
+  "humans": {
+    "h_4459119a07b1c2": {
+      "author": "行者 <dickeryang@foxmail.com>"
+    }
+  }
+}
