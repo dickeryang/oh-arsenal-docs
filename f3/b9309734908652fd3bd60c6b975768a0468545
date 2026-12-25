@@ -1,0 +1,14 @@
+README.md
+  h_4459119a07b1c2 1-144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f3b9309734908652fd3bd60c6b975768a0468545",
+  "prompts": {},
+  "humans": {
+    "h_4459119a07b1c2": {
+      "author": "行者 <dickeryang@foxmail.com>"
+    }
+  }
+}
