@@ -794,9 +794,19 @@ html {
   --vp-custom-block-info-text: #7EC8FF;
 }
 
-/* 暗色下 API tab：激活态文字确保白底可读 */
-.dark .oh-api-tab--active {
+/* 暗色下 API tab：激活态蓝底白字（同样需 !important 对抗 .vp-doc a） */
+.dark .oh-api-tab--active,
+.dark .vp-doc .oh-api-tab--active,
+.dark .vp-doc a.oh-api-tab--active {
+  color: #fff !important;
   background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+  border-bottom: none !important;
+}
+
+.dark .oh-api-tab--active:hover,
+.dark .vp-doc a.oh-api-tab--active:hover {
+  color: #fff !important;
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
 }
 
 .dark .oh-api-tab:not(.oh-api-tab--active):hover {
@@ -977,17 +987,25 @@ html {
   transform: translateY(-1px);
 }
 
-.oh-api-tab--active {
-  color: #fff;
+/* API tab 激活态：蓝底必须白字。
+ * .vp-doc a（0-1-1）优先级高于 .oh-api-tab--active（0-1-0），
+ * 品牌蓝会覆盖白字导致看不清，故用 !important 确保白字生效。 */
+.oh-api-tab--active,
+.vp-doc .oh-api-tab--active,
+.vp-doc a.oh-api-tab--active {
+  color: #fff !important;
   background: linear-gradient(135deg, var(--oh-brand) 0%, var(--oh-brand-dark) 100%);
   font-weight: 600;
   box-shadow: var(--oh-shadow-sm);
+  border-bottom: none !important;
 }
 
-.oh-api-tab--active:hover {
-  color: #fff;
+.oh-api-tab--active:hover,
+.vp-doc a.oh-api-tab--active:hover {
+  color: #fff !important;
   background: linear-gradient(135deg, var(--oh-brand-light) 0%, var(--oh-brand) 100%);
   transform: none;
+  border-bottom: none !important;
 }
 
 @media (max-width: 640px) {
