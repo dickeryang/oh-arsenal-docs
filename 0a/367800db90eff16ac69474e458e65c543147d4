@@ -1,0 +1,14 @@
+.vitepress/theme/custom.css
+  h_4459119a07b1c2 797-801,803-809,990-996,1000,1003-1005,1008
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a367800db90eff16ac69474e458e65c543147d4",
+  "prompts": {},
+  "humans": {
+    "h_4459119a07b1c2": {
+      "author": "行者 <dickeryang@foxmail.com>"
+    }
+  }
+}
