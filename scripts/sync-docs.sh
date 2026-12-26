@@ -50,6 +50,8 @@ inject_api_tabs() {
     echo "  <a class=\"oh-api-tab$( { [ "$current" = "state" ] && echo ' oh-api-tab--active'; } || true)\" href=\"/api/state\">oh-state 状态管理</a>"
     echo "  <a class=\"oh-api-tab$( { [ "$current" = "bridge" ] && echo ' oh-api-tab--active'; } || true)\" href=\"/api/bridge\">oh-bridge 事件总线</a>"
     echo "  <a class=\"oh-api-tab$( { [ "$current" = "persist" ] && echo ' oh-api-tab--active'; } || true)\" href=\"/api/persist\">oh-persist 持久化</a>"
+    echo "  <a class=\"oh-api-tab$( { [ "$current" = "core" ] && echo ' oh-api-tab--active'; } || true)\" href=\"/api/core\">oh-core 核心</a>"
+    echo "  <a class=\"oh-api-tab$( { [ "$current" = "devtools" ] && echo ' oh-api-tab--active'; } || true)\" href=\"/api/devtools\">oh-devtools 工具</a>"
     echo '</div>'
   } > "$tmp_tabs"
 
@@ -69,11 +71,14 @@ inject_api_tabs "$DEST_DIR/api/inject.md" "inject"
 inject_api_tabs "$DEST_DIR/api/state.md" "state"
 inject_api_tabs "$DEST_DIR/api/bridge.md" "bridge"
 inject_api_tabs "$DEST_DIR/api/persist.md" "persist"
+inject_api_tabs "$DEST_DIR/api/core.md" "core"
+inject_api_tabs "$DEST_DIR/api/devtools.md" "devtools"
 
 # 同步示例 README 为示例页
 cp "$SRC_DIR/samples/counter/README.md" "$DEST_DIR/samples/counter.md"
 cp "$SRC_DIR/samples/todo-list/README.md" "$DEST_DIR/samples/todo-list.md"
 cp "$SRC_DIR/samples/e-commerce/README.md" "$DEST_DIR/samples/e-commerce.md"
+cp "$SRC_DIR/samples/devtools-panel/README.md" "$DEST_DIR/samples/devtools-panel.md"
 
 # 同步根级文档
 cp "$SRC_DIR/ROADMAP.md" "$DEST_DIR/roadmap.md"
