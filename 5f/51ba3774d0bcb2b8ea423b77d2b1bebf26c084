@@ -1,0 +1,16 @@
+.vitepress/config.mts
+  h_4459119a07b1c2 182-188
+public/icons/social/atomgit-logo.svg
+  h_4459119a07b1c2 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5f51ba3774d0bcb2b8ea423b77d2b1bebf26c084",
+  "prompts": {},
+  "humans": {
+    "h_4459119a07b1c2": {
+      "author": "行者 <dickeryang@foxmail.com>"
+    }
+  }
+}
