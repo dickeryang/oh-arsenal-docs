@@ -1,0 +1,16 @@
+.vitepress/config.mts
+  h_4459119a07b1c2 77-78,89
+scripts/sync-docs.sh
+  h_4459119a07b1c2 53-54,74-75,81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "65e0b56e738405abc2bf6fa18817d2fee833dc5d",
+  "prompts": {},
+  "humans": {
+    "h_4459119a07b1c2": {
+      "author": "行者 <dickeryang@foxmail.com>"
+    }
+  }
+}
